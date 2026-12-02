@@ -29,23 +29,26 @@ export function HadithStyleHero({
         />
       </div>
 
+      {/* Overlay for better text readability */}
+      <div className="absolute inset-0 bg-black/20" />
+
       {/* Content */}
       <Container className="relative z-10 py-8 md:py-12">
         <div className="max-w-3xl mx-auto">
           {/* Breadcrumb */}
           <div
-            className={`flex items-center gap-2 text-sm text-gray-700 my-4 ${
+            className={`flex items-center gap-2 text-sm text-white/90 my-4 ${
               isArabic ? "justify-end flex-row-reverse" : "justify-start"
             }`}
           >
-            <span className="text-primary font-medium">{breadcrumb}</span>
+            <span className="text-white font-medium">{breadcrumb}</span>
             <span>•</span>
             <span>{isArabic ? "الرئيسية" : "Home"}</span>
           </div>
 
           {/* Title */}
           <h1
-            className={`font-display text-4xl md:text-5xl font-bold text-primary-deep mb-3 ${
+            className={`font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 drop-shadow-lg ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
@@ -55,7 +58,7 @@ export function HadithStyleHero({
           {/* Description */}
           {description && (
             <p
-              className={`text-lg text-gray-700 mb-4 ${
+              className={`text-lg md:text-xl text-white/95 mb-4 drop-shadow-md ${
                 isArabic ? "text-right" : "text-left"
               }`}
             >

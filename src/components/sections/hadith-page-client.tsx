@@ -51,27 +51,30 @@ export function HadithPageClient({ collections, locale }: HadithPageClientProps)
             alt=""
             fill
             priority
-            className="object-cover object-left md:object-center"
+            className="object-cover object-bottom"
           />
         </div>
+
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/20" />
         
         {/* Content */}
         <Container className="relative z-10 py-8 md:py-12">
           <div className="max-w-3xl mx-auto">
             {/* Breadcrumb */}
-            <nav aria-label="breadcrumb" className="my-4 flex items-center gap-2 text-sm text-gray-700">
-              <span className="font-medium text-primary">{isArabic ? 'الأحاديث' : 'Hadiths'}</span>
+            <nav aria-label="breadcrumb" className={`my-4 flex items-center gap-2 text-sm text-white/90 ${isArabic ? 'justify-end flex-row-reverse' : 'justify-start'}`}>
+              <span className="font-medium text-white">{isArabic ? 'الأحاديث' : 'Hadiths'}</span>
               <span aria-hidden="true">•</span>
               <span>{isArabic ? 'الرئيسية' : 'Home'}</span>
             </nav>
 
             {/* Title */}
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-deep mb-3">
+            <h1 className={`font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 drop-shadow-lg ${isArabic ? 'text-right' : 'text-left'}`}>
               {isArabic ? 'الأحاديث' : 'Hadiths'}
             </h1>
 
             {/* Description */}
-            <p className="text-lg text-gray-700 mb-8">
+            <p className={`text-lg md:text-xl text-white/95 mb-8 drop-shadow-md ${isArabic ? 'text-right' : 'text-left'}`}>
               {isArabic 
                 ? 'مجموعة مختارة من الأحاديث النبوية الشريفة من أشهر المصادر'
                 : 'A curated collection of authentic prophetic hadiths from renowned sources'}
