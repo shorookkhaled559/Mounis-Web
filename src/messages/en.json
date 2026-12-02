@@ -18,7 +18,8 @@
     "closeMenu": "Close menu",
     "search": "Search",
     "themeToLight": "Switch to light mode",
-    "themeToDark": "Switch to dark mode"
+    "themeToDark": "Switch to dark mode",
+    "library": "Islamic Library"
   },
   "home": {
     "eyebrow": "Your daily companion",
@@ -131,6 +132,10 @@
     "thought": {
       "title": "Adhkar & Supplications",
       "description": "The complete Fortress of the Muslim: morning, evening, sleep, prayer and more, with virtue, evidence and an interactive counter."
+    },
+    "library": {
+      "title": "Islamic Library",
+      "description": "Tafsirs, hadith books, the Mushaf and the adhkar, readable and searchable in full on the site — creed, fiqh, Sira and stories coming soon."
     }
   },
   "common": {
@@ -399,5 +404,56 @@
     "wdWed": "Wed",
     "wdThu": "Thu",
     "wdFri": "Fri"
+  },
+  "library": {
+    "title": "Islamic Library",
+    "subtitle": "A library you can read and search in full on this site: six tafsirs, the hadith books, the Mushaf and the adhkar — with creed, fiqh, Sira and stories coming soon",
+    "stats": "{books} books available on the site",
+    "searchLabel": "Search the library",
+    "searchPlaceholder": "Search by book title or author",
+    "noBooks": "No matching books",
+    "allCategories": "All sections",
+    "booksCount": "{count} books",
+    "by": "By {author}",
+    "died": "d. {year} AH",
+    "readOnSite": "Read & search on site",
+    "badgeReadable": "Readable on site",
+    "downloadPdf": "Download PDF",
+    "pdfSource": "Source: {source}",
+    "breadcrumb": "Islamic Library",
+    "otherCategories": "Other sections",
+    "legal": "We add books gradually and publish only what its licence or the rights holders' permission allows.",
+    "tafsirSearchPlaceholder": "Search the text of this tafsir",
+    "tafsirSearchLabel": "Search the tafsir",
+    "tafsirSearching": "Searching…",
+    "tafsirNoResults": "No matching results",
+    "tafsirSearchError": "Search failed, please try again",
+    "tafsirMoreResults": "More results exist — refine your search",
+    "tafsirMinChars": "Type at least three letters",
+    "surahsList": "Surahs of the Quran",
+    "surahName": "Surah {name}",
+    "ayahRange": "Ayahs {from}–{to}",
+    "ayahSingle": "Ayah {n}",
+    "partOf": "Part {part} of {total}",
+    "partsNav": "Tafsir parts",
+    "prevPart": "Previous part",
+    "nextPart": "Next part",
+    "prevSurah": "Previous surah",
+    "nextSurah": "Next surah",
+    "otherTafsirs": "Read this surah in another tafsir",
+    "saveAsPdf": "Save as PDF",
+    "pdfHint": "Opens the print dialog; choose “Save as PDF” to get a file of this page.",
+    "openQuranPage": "Open the surah in the Mushaf",
+    "tafsirCredit": "Tafsir text is taken unaltered from the spa5k/tafsir_api dataset (MIT licence), which exports it from the QUL library. Verses come from this site's Quran text. Some texts keep the editors' footnotes or leftovers from the end of the previous surah exactly as they appear in the source.",
+    "metaHub": "The Islamic Library: six tafsirs, the hadith books, the Mushaf and the adhkar, readable and searchable in full on the site — creed, fiqh, Sira and stories coming soon.",
+    "metaCategory": "{category}: the key books with a note on each book and its author.",
+    "metaTafsirBook": "{book}: read and search the complete tafsir, surah by surah.",
+    "metaTafsirSurah": "{book}: tafsir of Surah {surah}.",
+    "comingSoon": "Coming soon",
+    "comingSoonSections": "Sections coming soon",
+    "comingSoonTitle": "This section is being prepared",
+    "comingSoonText": "We add books gradually; the books of this section will appear here as soon as they are added.",
+    "plannedTitle": "Books we plan to add",
+    "plannedHint": "Titles only; their texts have not been added yet."
   }
 }

@@ -24,7 +24,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="site-header">
+    <header className="site-header print:hidden">
       <div className="site-header-inner">
         {/* Brand */}
         <Link href="/" className="brand-link">
