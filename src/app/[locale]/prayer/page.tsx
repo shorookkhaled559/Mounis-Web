@@ -1,7 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
-import { HadithStyleHero } from "@/components/sections/hadith-style-hero";
+import { ZakatStyleHero } from "@/components/sections/zakat-style-hero";
 import { PrayerSection } from "@/components/sections/prayer-section";
 
 export async function generateMetadata({
@@ -26,11 +26,12 @@ export default async function Page({
 
   return (
     <>
-      <HadithStyleHero
+      <ZakatStyleHero
         title={t("title")}
         description={t("description")}
         breadcrumb={isArabic ? "مواقيت الصلاة والقبلة" : "Prayer & Qibla"}
         locale={locale}
+        imageSrc="/prayer/background.png"
       />
       <PrayerSection locale={locale} />
     </>

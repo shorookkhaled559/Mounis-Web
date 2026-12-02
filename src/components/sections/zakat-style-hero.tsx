@@ -6,6 +6,7 @@ interface ZakatStyleHeroProps {
   description?: string;
   breadcrumb: string;
   locale: string;
+  imageSrc?: string;
 }
 
 export function ZakatStyleHero({
@@ -13,6 +14,7 @@ export function ZakatStyleHero({
   description,
   breadcrumb,
   locale,
+  imageSrc = "/zakah/background.png",
 }: ZakatStyleHeroProps) {
   const isArabic = locale === "ar";
 
@@ -21,7 +23,7 @@ export function ZakatStyleHero({
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/zakah/background.png"
+          src={imageSrc}
           alt=""
           fill
           priority
