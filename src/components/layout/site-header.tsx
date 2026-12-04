@@ -5,6 +5,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Link, usePathname } from "@/i18n/navigation";
 import { primaryNav } from "@/lib/nav";
+import { LearnMenu } from "@/components/learn/learn-menu";
 import { LanguageSwitch } from "./language-switch";
 import { SearchButton } from "./search-button";
 import { ThemeToggle } from "./theme-toggle";
@@ -48,6 +49,7 @@ export function SiteHeader() {
               {t(item.key)}
             </Link>
           ))}
+          <LearnMenu />
         </nav>
 
         {/* Actions */}

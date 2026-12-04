@@ -18,7 +18,9 @@
     "closeMenu": "Close menu",
     "search": "Search",
     "themeToLight": "Switch to light mode",
-    "themeToDark": "Switch to dark mode"
+    "themeToDark": "Switch to dark mode",
+    "learn": "Learn Islam",
+    "learnAll": "All learning sections"
   },
   "home": {
     "eyebrow": "Your daily companion",
@@ -131,6 +133,10 @@
     "thought": {
       "title": "Adhkar & Supplications",
       "description": "The complete Fortress of the Muslim: morning, evening, sleep, prayer and more, with virtue, evidence and an interactive counter."
+    },
+    "learn": {
+      "title": "Learn Islam",
+      "description": "Animated, interactive lessons on prayer, wudu, tajweed, belief and the Sirah, with quizzes and learning paths."
     }
   },
   "common": {
@@ -399,5 +405,71 @@
     "wdWed": "Wed",
     "wdThu": "Thu",
     "wdFri": "Fri"
+  },
+  "learn": {
+    "menuAll": "All learning sections",
+    "soon": "Coming soon",
+    "available": "Available now",
+    "badge": "An interactive learning experience",
+    "hubTitle": "Learn Islam",
+    "hubSubtitle": "Animated, interactive lessons on prayer, wudu and more, with quizzes, points and level-based paths that take you step by step.",
+    "startLearning": "Start learning",
+    "seePath": "See your path",
+    "backToLearn": "← Back to Learn Islam",
+    "yourProgress": "Your progress",
+    "pointsShort": "pts",
+    "nextRank": "Next rank at {n} points",
+    "topRank": "You reached the top rank, may Allah bless you!",
+    "rank": {
+      "beginner": "Beginner",
+      "learner": "Learner",
+      "diligent": "Diligent",
+      "proficient": "Proficient"
+    },
+    "stepOf": "Step {n} of {total}",
+    "prev": "Previous",
+    "next": "Next",
+    "finish": "Finish lesson",
+    "autoplay": "Autoplay",
+    "pause": "Pause",
+    "replay": "Replay",
+    "whatToSay": "What is said",
+    "note": "Note",
+    "repeatTimes": "Repeat {n} times",
+    "onceOnly": "Once",
+    "qibla": "Qibla",
+    "lessonDone": "Well done! You finished the lesson",
+    "lessonAlready": "You already earned the points for this lesson.",
+    "earned": "You earned {n} points",
+    "takeQuiz": "Test yourself",
+    "wuduBreakers": "What breaks wudu",
+    "rakaatTitle": "Rak'ahs of the obligatory prayers",
+    "rakaatCount": "{n} rak'ahs",
+    "rakaatTwo": "2 rak'ahs",
+    "questionOf": "Question {n} of {total}",
+    "streak": "{n} correct in a row",
+    "correct": "Correct!",
+    "wrong": "Not quite",
+    "nextQuestion": "Next question",
+    "seeResult": "See result",
+    "yourScore": "Your score",
+    "perfect": "Perfect score! You earned {n} points",
+    "quizPoints": "You earned {n} points",
+    "bestScore": "Your best: {c} of {t}",
+    "retry": "Try again",
+    "backToQuizzes": "Back to quizzes",
+    "stars": "{n} of 3 stars",
+    "questionsCount": "{n} questions",
+    "upTo": "up to {n} pts",
+    "levelN": "Level {n}",
+    "levelLocked": "Unlocks after you finish the previous level",
+    "pathProgress": "{d} of {t} complete",
+    "completed": "Completed",
+    "startNow": "Start now",
+    "comingTitle": "This section is being prepared",
+    "comingBody": "We write this content carefully and check every statement against its sources before publishing, so it can be trusted. It will appear here soon, God willing.",
+    "plannedTopics": "What we will cover",
+    "meanwhileWudu": "Learn Wudu",
+    "meanwhilePrayer": "Learn the Prayer"
   }
 }

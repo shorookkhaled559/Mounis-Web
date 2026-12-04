@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, Search, GraduationCap, ChevronDown } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { primaryNav } from "@/lib/nav";
+import { TOPICS } from "@/lib/learn/topics";
+import { tx } from "@/lib/learn/types";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const [learnOpen, setLearnOpen] = useState(false);
   const t = useTranslations("nav");
   const pathname = usePathname();
   const locale = useLocale();
@@ -84,6 +87,39 @@ export function MobileNav() {
                 </Link>
               );
             })}
+
+            {/* Learn Islam (expandable) */}
+            <button
+              type="button"
+              onClick={() => setLearnOpen((v) => !v)}
+              aria-expanded={learnOpen}
+              className={[
+                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
+                pathname.startsWith("/learn") ? "bg-primary/8 font-medium text-primary" : "text-ink hover:bg-background",
+              ].join(" ")}
+            >
+              <GraduationCap aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-muted" />
+              <span className="flex-1 text-start">{t("learn")}</span>
+              <ChevronDown aria-hidden="true" className={`h-4 w-4 text-ink-muted transition-transform ${learnOpen ? "rotate-180" : ""}`} />
+            </button>
+            {learnOpen && (
+              <div className="ms-4 flex flex-col gap-0.5 border-s border-border ps-3">
+                <Link href="/learn" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-background">
+                  {t("learnAll")}
+                </Link>
+                {TOPICS.map((topic) => (
+                  <Link
+                    key={topic.slug}
+                    href={`/learn/${topic.slug}`}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === `/learn/${topic.slug}` ? "page" : undefined}
+                    className="rounded-lg px-3 py-2 text-sm text-ink hover:bg-background aria-[current=page]:bg-primary/8 aria-[current=page]:text-primary"
+                  >
+                    {tx(topic.title, locale)}
+                  </Link>
+                ))}
+              </div>
+            )}
           </nav>
 
           {/* Search & Language Switch - Mobile Only */}

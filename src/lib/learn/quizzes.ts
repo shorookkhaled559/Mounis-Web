@@ -1,0 +1,180 @@
+import type { L10n } from "./types";
+
+export interface QuizQuestion {
+  id: string;
+  q: L10n;
+  options: L10n[];
+  /** index of the correct option */
+  answer: number;
+  explain: L10n;
+}
+
+export interface Quiz {
+  id: string;
+  title: L10n;
+  intro: L10n;
+  questions: QuizQuestion[];
+}
+
+const o = (ar: string, en: string): L10n => ({ ar, en });
+
+export const QUIZZES: Quiz[] = [
+  {
+    id: "quiz-wudu",
+    title: o("اختبار الوضوء", "Wudu Quiz"),
+    intro: o("ست أسئلة على ما تعلمته في درس الوضوء.", "Six questions on what you learned in the wudu lesson."),
+    questions: [
+      {
+        id: "w1",
+        q: o("كم مرة يُسنّ غسل الوجه في الوضوء؟", "How many times is it Sunnah to wash the face in wudu?"),
+        options: [o("مرة واحدة", "Once"), o("ثلاث مرات", "Three times"), o("خمس مرات", "Five times"), o("سبع مرات", "Seven times")],
+        answer: 1,
+        explain: o("الواجب مرة واحدة، والسنة ثلاث مرات كما في وضوء النبي ﷺ.", "Once is obligatory and three is the Sunnah, as in the Prophet's ﷺ wudu."),
+      },
+      {
+        id: "w2",
+        q: o("أي عضو يُمسح ولا يُغسل في الوضوء؟", "Which part is wiped, not washed, in wudu?"),
+        options: [o("الوجه", "The face"), o("اليدان", "The hands"), o("الرأس", "The head"), o("القدمان", "The feet")],
+        answer: 2,
+        explain: o("الرأس يُمسح، أما الوجه واليدان والقدمان فتُغسل.", "The head is wiped, while the face, arms and feet are washed."),
+      },
+      {
+        id: "w3",
+        q: o("أيّ مما يلي ينقض الوضوء؟", "Which of these breaks wudu?"),
+        options: [o("المشي", "Walking"), o("الكلام", "Speaking"), o("خروج الريح", "Passing wind"), o("أكل التفاح", "Eating an apple")],
+        answer: 2,
+        explain: o("خروج البول أو الغائط أو الريح من نواقض الوضوء.", "Urine, stool or wind leaving the body breaks wudu."),
+      },
+      {
+        id: "w4",
+        q: o("في أي سورة وردت آية الوضوء؟", "In which surah is the verse of wudu?"),
+        options: [o("البقرة", "Al-Baqarah"), o("النساء", "An-Nisa"), o("المائدة", "Al-Ma'idah"), o("الأنعام", "Al-An'am")],
+        answer: 2,
+        explain: o("آية الوضوء هي الآية السادسة من سورة المائدة.", "The verse of wudu is verse 6 of Surat al-Ma'idah."),
+      },
+      {
+        id: "w5",
+        q: o("ماذا نقول بعد الانتهاء من الوضوء؟", "What do we say after finishing wudu?"),
+        options: [o("الشهادتان", "The two testimonies of faith"), o("آية الكرسي", "Ayat al-Kursi"), o("سورة الإخلاص", "Surat al-Ikhlas"), o("لا شيء", "Nothing")],
+        answer: 0,
+        explain: o("يُسنّ أن يقول: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.", "It is Sunnah to say the two testimonies of faith."),
+      },
+      {
+        id: "w6",
+        q: o("بعد غسل الكفين، ما الخطوة التالية؟", "After washing the hands, what comes next?"),
+        options: [o("غسل القدمين", "Washing the feet"), o("مسح الرأس", "Wiping the head"), o("المضمضة والاستنشاق", "Rinsing mouth and nose"), o("غسل الذراعين", "Washing the arms")],
+        answer: 2,
+        explain: o("الترتيب: الكفان ثم المضمضة والاستنشاق ثم الوجه.", "The order is: hands, then mouth and nose, then the face."),
+      },
+    ],
+  },
+  {
+    id: "quiz-prayer",
+    title: o("اختبار الصلاة", "Prayer Quiz"),
+    intro: o("ثمانية أسئلة عن أساسيات الصلاة.", "Eight questions on the basics of prayer."),
+    questions: [
+      {
+        id: "p1",
+        q: o("كم عدد الصلوات المفروضة في اليوم والليلة؟", "How many obligatory prayers are there each day and night?"),
+        options: [o("3", "3"), o("4", "4"), o("5", "5"), o("6", "6")],
+        answer: 2,
+        explain: o("خمس صلوات: الفجر والظهر والعصر والمغرب والعشاء.", "Five: Fajr, Dhuhr, Asr, Maghrib and Isha."),
+      },
+      {
+        id: "p2",
+        q: o("كم ركعة في صلاة المغرب؟", "How many rak'ahs are in Maghrib?"),
+        options: [o("2", "2"), o("3", "3"), o("4", "4"), o("5", "5")],
+        answer: 1,
+        explain: o("المغرب ثلاث ركعات.", "Maghrib is three rak'ahs."),
+      },
+      {
+        id: "p3",
+        q: o("كم ركعة في صلاة الفجر؟", "How many rak'ahs are in Fajr?"),
+        options: [o("2", "2"), o("3", "3"), o("4", "4"), o("1", "1")],
+        answer: 0,
+        explain: o("الفجر ركعتان.", "Fajr is two rak'ahs."),
+      },
+      {
+        id: "p4",
+        q: o("ماذا نقول في الركوع؟", "What do we say in ruku'?"),
+        options: [o("سبحان ربي الأعلى", "Subhana Rabbiyal-A'la"), o("سبحان ربي العظيم", "Subhana Rabbiyal-'Azim"), o("ربي اغفر لي", "Rabbi ighfir li"), o("الله أكبر فقط", "Only Allahu Akbar")],
+        answer: 1,
+        explain: o("في الركوع: سبحان ربي العظيم، وفي السجود: سبحان ربي الأعلى.", "In ruku': Subhana Rabbiyal-'Azim; in sujood: Subhana Rabbiyal-A'la."),
+      },
+      {
+        id: "p5",
+        q: o("ماذا نقول في السجود؟", "What do we say in sujood?"),
+        options: [o("سبحان ربي العظيم", "Subhana Rabbiyal-'Azim"), o("سبحان ربي الأعلى", "Subhana Rabbiyal-A'la"), o("سمع الله لمن حمده", "Sami'a Allahu liman hamidah"), o("السلام عليكم", "As-salamu 'alaykum")],
+        answer: 1,
+        explain: o("سبحان ربي الأعلى.", "Subhana Rabbiyal-A'la."),
+      },
+      {
+        id: "p6",
+        q: o("على كم عضواً يكون السجود؟", "On how many body parts is the prostration performed?"),
+        options: [o("3", "3"), o("5", "5"), o("7", "7"), o("9", "9")],
+        answer: 2,
+        explain: o("على سبعة أعضاء: الجبهة مع الأنف، والكفين، والركبتين، وأطراف القدمين.", "On seven parts: forehead with nose, both palms, both knees and the tips of both feet."),
+      },
+      {
+        id: "p7",
+        q: o("بأي كلمة تبدأ الصلاة؟", "With which words does the prayer begin?"),
+        options: [o("الله أكبر", "Allahu Akbar"), o("بسم الله", "Bismillah"), o("السلام عليكم", "As-salamu 'alaykum"), o("الحمد لله", "Alhamdulillah")],
+        answer: 0,
+        explain: o("تبدأ بتكبيرة الإحرام: الله أكبر.", "It begins with the opening takbir: Allahu Akbar."),
+      },
+      {
+        id: "p8",
+        q: o("بأي شيء تنتهي الصلاة؟", "How does the prayer end?"),
+        options: [o("بالتكبير", "With takbir"), o("بالتسليم", "With the salam"), o("بالسجود", "With prostration"), o("بالركوع", "With ruku'")],
+        answer: 1,
+        explain: o("تنتهي بالتسليم عن اليمين ثم عن اليسار.", "It ends with the salam to the right and then to the left."),
+      },
+    ],
+  },
+  {
+    id: "quiz-pillars",
+    title: o("اختبار أركان الإسلام", "Pillars of Islam Quiz"),
+    intro: o("خمسة أسئلة عن أركان الإسلام (حديث ابن عمر في الصحيحين).", "Five questions on the pillars of Islam (the hadith of Ibn 'Umar in the Two Sahihs)."),
+    questions: [
+      {
+        id: "k1",
+        q: o("كم عدد أركان الإسلام؟", "How many pillars of Islam are there?"),
+        options: [o("3", "3"), o("4", "4"), o("5", "5"), o("6", "6")],
+        answer: 2,
+        explain: o("خمسة: الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت.", "Five: the two testimonies, prayer, zakah, fasting Ramadan and Hajj."),
+      },
+      {
+        id: "k2",
+        q: o("ما هو أول أركان الإسلام؟", "What is the first pillar of Islam?"),
+        options: [o("الصلاة", "Prayer"), o("الشهادتان", "The two testimonies"), o("الزكاة", "Zakah"), o("الحج", "Hajj")],
+        answer: 1,
+        explain: o("الشهادة بأن لا إله إلا الله وأن محمداً رسول الله.", "Testifying that there is no god but Allah and that Muhammad is His Messenger."),
+      },
+      {
+        id: "k3",
+        q: o("أي شهر يصومه المسلمون فريضةً؟", "Which month do Muslims fast as an obligation?"),
+        options: [o("رجب", "Rajab"), o("شعبان", "Sha'ban"), o("رمضان", "Ramadan"), o("محرم", "Muharram")],
+        answer: 2,
+        explain: o("صيام رمضان ركن من أركان الإسلام.", "Fasting Ramadan is a pillar of Islam."),
+      },
+      {
+        id: "k4",
+        q: o("أي ركن يجب على المستطيع مرة في العمر؟", "Which pillar is obligatory once in a lifetime for those able?"),
+        options: [o("الصلاة", "Prayer"), o("الزكاة", "Zakah"), o("الصيام", "Fasting"), o("الحج", "Hajj")],
+        answer: 3,
+        explain: o("الحج فريضة على المستطيع مرة في العمر.", "Hajj is obligatory once in a lifetime for those who are able."),
+      },
+      {
+        id: "k5",
+        q: o("الزكاة تُعطى لـ:", "Zakah is given to:"),
+        options: [o("المستحقين لها", "Those entitled to it"), o("أي أحد", "Anyone"), o("الأغنياء فقط", "Only the rich"), o("لا تُعطى", "No one")],
+        answer: 0,
+        explain: o("تُصرف الزكاة للأصناف الثمانية المذكورة في سورة التوبة آية 60.", "Zakah goes to the eight categories mentioned in Surat at-Tawbah, verse 60."),
+      },
+    ],
+  },
+];
+
+export function getQuiz(id: string): Quiz | undefined {
+  return QUIZZES.find((q) => q.id === id);
+}
