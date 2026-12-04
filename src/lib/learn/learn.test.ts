@@ -3,6 +3,7 @@ import { PRAYER_STEPS, RAKAAT } from "./prayer";
 import { POSES, computeJoints, lerpPose } from "./pose";
 import { QUIZZES } from "./quizzes";
 import { WUDU_STEPS } from "./wudu";
+import { AQEEDAH_STEPS } from "./aqeedah";
 import { TOPICS } from "./topics";
 import { TOPIC_SLUGS } from "./types";
 import {
@@ -29,6 +30,11 @@ describe("content integrity", () => {
   });
   it("every prayer step uses a defined pose", () => {
     for (const s of PRAYER_STEPS) expect(POSES[s.pose] !== undefined).toBe(true);
+  });
+  it("aqeedah covers the six pillars plus the intro, all with evidence", () => {
+    expect(AQEEDAH_STEPS.length).toBe(7);
+    expect(AQEEDAH_STEPS.slice(1).every((s) => !!s.say)).toBe(true);
+    expect(new Set(AQEEDAH_STEPS.map((s) => s.id)).size).toBe(7);
   });
   it("wudu has 9 steps with unique ids", () => {
     expect(WUDU_STEPS.length).toBe(9);
@@ -100,5 +106,8 @@ describe("path", () => {
     expect(levelProgress(PATH[0], p)).toEqual({ done: 5, total: 5 });
     // the advanced level stays closed while the intermediate one has no published content
     expect(isLevelUnlocked(2, p)).toBe(false);
+    // ...and opens once the published intermediate lesson and quiz are done
+    p = withQuizScore(withLesson(p, "aqeedah"), "quiz-aqeedah", 3);
+    expect(isLevelUnlocked(2, p)).toBe(true);
   });
 });

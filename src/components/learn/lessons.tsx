@@ -2,9 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { AlertTriangle } from "lucide-react";
+import { AQEEDAH_SOURCE, AQEEDAH_STEPS } from "@/lib/learn/aqeedah";
 import { PRAYER_SOURCE, PRAYER_STEPS, RAKAAT } from "@/lib/learn/prayer";
 import { WUDU_BREAKERS, WUDU_BREAKERS_NOTE, WUDU_SOURCE, WUDU_STEPS, WUDU_VERSE } from "@/lib/learn/wudu";
 import { tx } from "@/lib/learn/types";
+import { AqeedahStage } from "./aqeedah-scene";
 import { LessonPlayer } from "./lesson-player";
 import { PrayerFigure } from "./prayer-figure";
 import { WuduStage } from "./wudu-scene";
@@ -77,6 +79,21 @@ export function PrayerLesson() {
       </section>
 
       <p className="text-sm text-ink-muted">{tx(PRAYER_SOURCE, locale)}</p>
+    </div>
+  );
+}
+
+export function AqeedahLesson() {
+  const locale = useLocale();
+  return (
+    <div className="flex flex-col gap-8">
+      <LessonPlayer
+        lessonId="aqeedah"
+        steps={AQEEDAH_STEPS}
+        quizHref="/learn/quizzes"
+        renderStage={(i) => <AqeedahStage scene={AQEEDAH_STEPS[i].scene} />}
+      />
+      <p className="text-sm text-ink-muted">{tx(AQEEDAH_SOURCE, locale)}</p>
     </div>
   );
 }

@@ -38,7 +38,8 @@ export const PATH: PathLevel[] = [
     nodes: [
       { id: "n-tajweed", kind: "soon", topic: "tajweed", title: { ar: "التجويد", en: "Tajweed" } },
       { id: "n-arabic", kind: "soon", topic: "arabic", title: { ar: "العربية لفهم القرآن", en: "Arabic for the Qur'an" } },
-      { id: "n-aqeedah", kind: "soon", topic: "aqeedah", title: { ar: "أساسيات العقيدة", en: "Foundations of belief" } },
+      { id: "n-aqeedah", kind: "lesson", topic: "aqeedah", ref: "aqeedah", title: { ar: "أساسيات العقيدة", en: "Foundations of belief" } },
+      { id: "n-quiz-aqeedah", kind: "quiz", topic: "quizzes", ref: "quiz-aqeedah", title: { ar: "اختبار العقيدة", en: "Belief quiz" } },
     ],
   },
   {

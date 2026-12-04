@@ -173,6 +173,67 @@ export const QUIZZES: Quiz[] = [
       },
     ],
   },
+  {
+    id: "quiz-aqeedah",
+    title: o("اختبار أساسيات العقيدة", "Foundations of Belief Quiz"),
+    intro: o("سبعة أسئلة عن أركان الإيمان الستة.", "Seven questions on the six pillars of faith."),
+    questions: [
+      {
+        id: "a1",
+        q: o("كم عدد أركان الإيمان؟", "How many pillars of faith are there?"),
+        options: [o("4", "4"), o("5", "5"), o("6", "6"), o("7", "7")],
+        answer: 2,
+        explain: o("ستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.", "Six: belief in Allah, His angels, books, messengers, the Last Day and divine decree."),
+      },
+      {
+        id: "a2",
+        q: o("أي مما يلي ليس من أركان الإيمان؟", "Which of these is not one of the pillars of faith?"),
+        options: [o("الإيمان بالملائكة", "Belief in the angels"), o("الإيمان بالقدر", "Belief in divine decree"), o("الحج", "Hajj"), o("الإيمان باليوم الآخر", "Belief in the Last Day")],
+        answer: 2,
+        explain: o("الحج من أركان الإسلام الخمسة، لا من أركان الإيمان.", "Hajj is one of the five pillars of Islam, not of faith."),
+      },
+      {
+        id: "a3",
+        q: o("من الملك الموكّل بالوحي؟", "Which angel is entrusted with revelation?"),
+        options: [o("جبريل", "Jibril"), o("مالك", "Malik"), o("رضوان", "Ridwan"), o("منكر", "Munkar")],
+        answer: 0,
+        explain: o("جبريل عليه السلام هو الذي نزل بالوحي على الأنبياء.", "Jibril (peace be upon him) brought revelation to the prophets."),
+      },
+      {
+        id: "a4",
+        q: o("مما خُلقت الملائكة؟", "What were the angels created from?"),
+        options: [o("طين", "Clay"), o("نار", "Fire"), o("نور", "Light"), o("ماء", "Water")],
+        answer: 2,
+        explain: o("جاء في صحيح مسلم: «خُلقت الملائكة من نور».", "Sahih Muslim reports: “The angels were created from light.”"),
+      },
+      {
+        id: "a5",
+        q: o("على أي نبي أُنزل الإنجيل؟", "To which prophet was the Injil revealed?"),
+        options: [o("موسى", "Musa"), o("عيسى", "Isa"), o("داود", "Dawud"), o("إبراهيم", "Ibrahim")],
+        answer: 1,
+        explain: o("الإنجيل أُنزل على عيسى عليه السلام، والتوراة على موسى، والزبور على داود.", "The Injil was sent to Isa, the Torah to Musa and the Zabur to Dawud."),
+      },
+      {
+        id: "a6",
+        q: o("من هو خاتم الأنبياء والمرسلين؟", "Who is the seal of the prophets and messengers?"),
+        options: [o("عيسى عليه السلام", "Isa (peace be upon him)"), o("محمد ﷺ", "Muhammad ﷺ"), o("إبراهيم عليه السلام", "Ibrahim (peace be upon him)"), o("نوح عليه السلام", "Nuh (peace be upon him)")],
+        answer: 1,
+        explain: o("قال تعالى: ﴿وَلَكِنْ رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ﴾ [الأحزاب: 40].", "Allah says: “…but he is the Messenger of Allah and the seal of the prophets.” [33:40]"),
+      },
+      {
+        id: "a7",
+        q: o("ما ترتيب مراتب الإيمان بالقدر؟", "What is the order of the levels of belief in divine decree?"),
+        options: [
+          o("العلم ثم الكتابة ثم المشيئة ثم الخلق", "Knowledge, writing, will, creation"),
+          o("الخلق ثم العلم ثم الكتابة ثم المشيئة", "Creation, knowledge, writing, will"),
+          o("المشيئة ثم الخلق ثم العلم ثم الكتابة", "Will, creation, knowledge, writing"),
+          o("الكتابة ثم العلم ثم الخلق ثم المشيئة", "Writing, knowledge, creation, will"),
+        ],
+        answer: 0,
+        explain: o("العلم، ثم الكتابة، ثم المشيئة، ثم الخلق.", "Knowledge, then writing, then will, then creation."),
+      },
+    ],
+  },
 ];
 
 export function getQuiz(id: string): Quiz | undefined {

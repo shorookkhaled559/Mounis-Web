@@ -55,19 +55,13 @@ export const TOPICS: Topic[] = [
   },
   {
     slug: "aqeedah",
-    status: "soon",
+    status: "ready",
     icon: "aqeedah",
     title: { ar: "أساسيات العقيدة", en: "Foundations of Belief" },
     blurb: {
       ar: "أركان الإيمان الستة بأسلوب مبسّط وأدلتها.",
-      en: "The six pillars of faith, simply explained with their evidences.",
+      en: "The six pillars of faith, animated and simply explained with their evidences.",
     },
-    outline: [
-      { ar: "الإيمان بالله", en: "Belief in Allah" },
-      { ar: "الإيمان بالملائكة والكتب والرسل", en: "Belief in angels, books and messengers" },
-      { ar: "الإيمان باليوم الآخر", en: "Belief in the Last Day" },
-      { ar: "الإيمان بالقدر", en: "Belief in divine decree" },
-    ],
   },
   {
     slug: "sirah",

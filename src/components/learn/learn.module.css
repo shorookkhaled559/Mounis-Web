@@ -65,3 +65,20 @@
   .card, .cardIcon, .optionBtn { transition: none; }
   .card:hover { transform: none; }
 }
+
+/* aqeedah scenes */
+.flapL { animation: flapL 3s ease-in-out infinite; transform-origin: 106px 88px; }
+.flapR { animation: flapR 3s ease-in-out infinite; transform-origin: 106px 88px; }
+.rock { animation: rock 4s ease-in-out infinite; transform-origin: 106px 70px; }
+.rockBack { animation: rockBack 4s ease-in-out infinite; }
+.glow { animation: glow 2.6s ease-in-out infinite; }
+
+@keyframes flapL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+@keyframes flapR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
+@keyframes rock { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes rockBack { 0%,100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+@keyframes glow { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flapL, .flapR, .rock, .rockBack, .glow { animation: none !important; }
+}
