@@ -23,19 +23,13 @@ export const TOPICS: Topic[] = [
   },
   {
     slug: "tajweed",
-    status: "soon",
+    status: "ready",
     icon: "tajweed",
     title: { ar: "تعلّم التجويد", en: "Learn Tajweed" },
     blurb: {
-      ar: "مخارج الحروف وأحكام النون الساكنة والمدود، بالتدريج.",
-      en: "Letter articulation points, noon sakinah rules and elongations, gradually.",
+      ar: "مخارج الحروف وأحكام النون الساكنة والتنوين والمدود، بحركة وأمثلة من القرآن.",
+      en: "Articulation points, noon sakinah and tanween rules and madd, animated with Qur'anic examples.",
     },
-    outline: [
-      { ar: "مخارج الحروف وصفاتها", en: "Articulation points and attributes of letters" },
-      { ar: "أحكام النون الساكنة والتنوين", en: "Rules of noon sakinah and tanween" },
-      { ar: "أحكام الميم الساكنة", en: "Rules of meem sakinah" },
-      { ar: "المدود وأقسامها", en: "Types of madd (elongation)" },
-    ],
   },
   {
     slug: "arabic",

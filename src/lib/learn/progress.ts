@@ -15,7 +15,7 @@ export const LESSON_POINTS = 50;
 export const POINTS_PER_CORRECT = 10;
 export const PERFECT_BONUS = 25;
 
-const LESSON_IDS = ["wudu", "prayer", "aqeedah"];
+const LESSON_IDS = ["wudu", "prayer", "aqeedah", "tajweed"];
 
 /** Validate whatever came out of localStorage; never trust it. */
 export function parseProgress(raw: string | null | undefined): Progress {

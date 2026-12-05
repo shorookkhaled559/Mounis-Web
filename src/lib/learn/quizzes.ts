@@ -234,6 +234,69 @@ export const QUIZZES: Quiz[] = [
       },
     ],
   },
+  {
+    id: "quiz-tajweed",
+    title: o("اختبار التجويد", "Tajweed Quiz"),
+    intro: o("ثمانية أسئلة عن المخارج وأحكام النون الساكنة والمدود.", "Eight questions on articulation points, noon sakinah rules and madd."),
+    questions: [
+      {
+        id: "t1",
+        q: o("كم عدد حروف الإظهار الحلقي؟", "How many throat (izhar) letters are there?"),
+        options: [o("4", "4"), o("6", "6"), o("15", "15"), o("5", "5")],
+        answer: 1,
+        explain: o("ستة: ء هـ ع ح غ خ.", "Six: ء هـ ع ح غ خ."),
+      },
+      {
+        id: "t2",
+        q: o("ما حكم النون الساكنة في ﴿مِنْ هَادٍ﴾؟", "What is the rule of the noon in «مِنْ هَادٍ»?"),
+        options: [o("إظهار", "Izhar"), o("إدغام", "Idgham"), o("إقلاب", "Iqlab"), o("إخفاء", "Ikhfa")],
+        answer: 0,
+        explain: o("بعد النون حرف الهاء وهو من حروف الحلق، فتظهر النون.", "The letter ه is a throat letter, so the noon is pronounced clearly."),
+      },
+      {
+        id: "t3",
+        q: o("ما حكم النون الساكنة في ﴿مَنْ يَقُولُ﴾؟", "What is the rule of the noon in «مَنْ يَقُولُ»?"),
+        options: [o("إظهار", "Izhar"), o("إدغام بغنة", "Idgham with ghunnah"), o("إدغام بغير غنة", "Idgham without ghunnah"), o("إخفاء", "Ikhfa")],
+        answer: 1,
+        explain: o("الياء من حروف «يرملون» وهي مع (ي ن م و) تُدغم بغنة.", "ي is among «يرملون» and, with (ي ن م و), is merged with ghunnah."),
+      },
+      {
+        id: "t4",
+        q: o("ما حكم النون الساكنة في ﴿مِنْ رَبِّهِمْ﴾؟", "What is the rule of the noon in «مِنْ رَبِّهِمْ»?"),
+        options: [o("إدغام بغنة", "Idgham with ghunnah"), o("إدغام بغير غنة", "Idgham without ghunnah"), o("إقلاب", "Iqlab"), o("إظهار", "Izhar")],
+        answer: 1,
+        explain: o("الراء واللام تُدغم فيهما النون بغير غنة.", "The noon merges into ر and ل without ghunnah."),
+      },
+      {
+        id: "t5",
+        q: o("ما حكم النون الساكنة في ﴿مِنْ بَعْدِ﴾؟", "What is the rule of the noon in «مِنْ بَعْدِ»?"),
+        options: [o("إخفاء", "Ikhfa"), o("إظهار", "Izhar"), o("إقلاب", "Iqlab"), o("إدغام", "Idgham")],
+        answer: 2,
+        explain: o("بعد النون حرف الباء، فتُقلب ميمًا مخفاة بغنة.", "The letter ب follows, so the noon changes to a hidden meem with ghunnah."),
+      },
+      {
+        id: "t6",
+        q: o("كم حركة يمدّ المد الطبيعي؟", "How many counts is the natural madd?"),
+        options: [o("حركتان", "Two"), o("أربع حركات", "Four"), o("خمس حركات", "Five"), o("ست حركات", "Six")],
+        answer: 0,
+        explain: o("المد الطبيعي حركتان فقط.", "The natural madd is two counts only."),
+      },
+      {
+        id: "t7",
+        q: o("ما نوع المد في ﴿الضَّالِّينَ﴾؟", "What type of madd is in «الضَّالِّينَ»?"),
+        options: [o("طبيعي", "Natural"), o("متصل", "Muttasil"), o("منفصل", "Munfasil"), o("لازم", "Lazim")],
+        answer: 3,
+        explain: o("بعد حرف المد سكون أصلي (اللام المشددة)، فهو مد لازم ست حركات.", "A permanent sukoon (the doubled ل) follows the madd letter: lazim, six counts."),
+      },
+      {
+        id: "t8",
+        q: o("كم عدد مواضع المخارج العامة للحروف؟", "How many general regions of articulation are there?"),
+        options: [o("3", "3"), o("5", "5"), o("7", "7"), o("17", "17")],
+        answer: 1,
+        explain: o("الجوف والحلق واللسان والشفتان والخيشوم.", "The empty space, throat, tongue, lips and nasal cavity."),
+      },
+    ],
+  },
 ];
 
 export function getQuiz(id: string): Quiz | undefined {

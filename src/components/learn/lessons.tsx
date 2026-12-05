@@ -3,10 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { AlertTriangle } from "lucide-react";
 import { AQEEDAH_SOURCE, AQEEDAH_STEPS } from "@/lib/learn/aqeedah";
+import { TAJWEED_SOURCE, TAJWEED_STEPS } from "@/lib/learn/tajweed";
 import { PRAYER_SOURCE, PRAYER_STEPS, RAKAAT } from "@/lib/learn/prayer";
 import { WUDU_BREAKERS, WUDU_BREAKERS_NOTE, WUDU_SOURCE, WUDU_STEPS, WUDU_VERSE } from "@/lib/learn/wudu";
 import { tx } from "@/lib/learn/types";
 import { AqeedahStage } from "./aqeedah-scene";
+import { TajweedStage } from "./tajweed-scene";
 import { LessonPlayer } from "./lesson-player";
 import { PrayerFigure } from "./prayer-figure";
 import { WuduStage } from "./wudu-scene";
@@ -94,6 +96,21 @@ export function AqeedahLesson() {
         renderStage={(i) => <AqeedahStage scene={AQEEDAH_STEPS[i].scene} />}
       />
       <p className="text-sm text-ink-muted">{tx(AQEEDAH_SOURCE, locale)}</p>
+    </div>
+  );
+}
+
+export function TajweedLesson() {
+  const locale = useLocale();
+  return (
+    <div className="flex flex-col gap-8">
+      <LessonPlayer
+        lessonId="tajweed"
+        steps={TAJWEED_STEPS}
+        quizHref="/learn/quizzes"
+        renderStage={(i) => <TajweedStage step={TAJWEED_STEPS[i]} />}
+      />
+      <p className="text-sm text-ink-muted">{tx(TAJWEED_SOURCE, locale)}</p>
     </div>
   );
 }

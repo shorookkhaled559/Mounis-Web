@@ -36,7 +36,8 @@ export const PATH: PathLevel[] = [
     title: { ar: "المتوسط", en: "Intermediate" },
     blurb: { ar: "فهم القرآن وعقيدتك.", en: "Understanding the Qur'an and your creed." },
     nodes: [
-      { id: "n-tajweed", kind: "soon", topic: "tajweed", title: { ar: "التجويد", en: "Tajweed" } },
+      { id: "n-tajweed", kind: "lesson", topic: "tajweed", ref: "tajweed", title: { ar: "درس التجويد", en: "Tajweed lesson" } },
+      { id: "n-quiz-tajweed", kind: "quiz", topic: "quizzes", ref: "quiz-tajweed", title: { ar: "اختبار التجويد", en: "Tajweed quiz" } },
       { id: "n-arabic", kind: "soon", topic: "arabic", title: { ar: "العربية لفهم القرآن", en: "Arabic for the Qur'an" } },
       { id: "n-aqeedah", kind: "lesson", topic: "aqeedah", ref: "aqeedah", title: { ar: "أساسيات العقيدة", en: "Foundations of belief" } },
       { id: "n-quiz-aqeedah", kind: "quiz", topic: "quizzes", ref: "quiz-aqeedah", title: { ar: "اختبار العقيدة", en: "Belief quiz" } },

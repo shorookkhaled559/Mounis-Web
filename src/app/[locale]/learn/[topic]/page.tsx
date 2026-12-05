@@ -8,7 +8,7 @@ import { getTopic } from "@/lib/learn/topics";
 import { TOPIC_SLUGS, isTopicSlug, tx } from "@/lib/learn/types";
 import { Container } from "@/components/ui/container";
 import { ComingSoon } from "@/components/learn/coming-soon";
-import { AqeedahLesson, PrayerLesson, WuduLesson } from "@/components/learn/lessons";
+import { AqeedahLesson, PrayerLesson, TajweedLesson, WuduLesson } from "@/components/learn/lessons";
 import { PathMap } from "@/components/learn/path-map";
 import { QuizzesView } from "@/components/learn/quizzes-view";
 import { ProgressSummary } from "@/components/learn/progress-summary";
@@ -73,6 +73,7 @@ export default async function LearnTopicPage({
         {topic === "wudu" && <WuduLesson />}
         {topic === "prayer" && <PrayerLesson />}
         {topic === "aqeedah" && <AqeedahLesson />}
+        {topic === "tajweed" && <TajweedLesson />}
         {topic === "quizzes" && <QuizzesView />}
         {topic === "paths" && <PathMap />}
         {data.status === "soon" && <ComingSoon topic={data} locale={locale} />}

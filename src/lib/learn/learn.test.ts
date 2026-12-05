@@ -4,6 +4,7 @@ import { POSES, computeJoints, lerpPose } from "./pose";
 import { QUIZZES } from "./quizzes";
 import { WUDU_STEPS } from "./wudu";
 import { AQEEDAH_STEPS } from "./aqeedah";
+import { TAJWEED_STEPS } from "./tajweed";
 import { TOPICS } from "./topics";
 import { TOPIC_SLUGS } from "./types";
 import {
@@ -35,6 +36,13 @@ describe("content integrity", () => {
     expect(AQEEDAH_STEPS.length).toBe(7);
     expect(AQEEDAH_STEPS.slice(1).every((s) => !!s.say)).toBe(true);
     expect(new Set(AQEEDAH_STEPS.map((s) => s.id)).size).toBe(7);
+  });
+  it("tajweed steps have unique ids and every noon rule scene names its rule and letter", () => {
+    expect(new Set(TAJWEED_STEPS.map((s) => s.id)).size).toBe(TAJWEED_STEPS.length);
+    for (const s of TAJWEED_STEPS.filter((x) => x.rule)) {
+      expect(!!(s.next && s.word)).toBe(true);
+    }
+    expect(TAJWEED_STEPS.filter((s) => s.rule).map((s) => s.rule)).toEqual(["izhar", "idgham", "iqlab", "ikhfa"]);
   });
   it("wudu has 9 steps with unique ids", () => {
     expect(WUDU_STEPS.length).toBe(9);
@@ -108,6 +116,8 @@ describe("path", () => {
     expect(isLevelUnlocked(2, p)).toBe(false);
     // ...and opens once the published intermediate lesson and quiz are done
     p = withQuizScore(withLesson(p, "aqeedah"), "quiz-aqeedah", 3);
+    expect(isLevelUnlocked(2, p)).toBe(false);
+    p = withQuizScore(withLesson(p, "tajweed"), "quiz-tajweed", 3);
     expect(isLevelUnlocked(2, p)).toBe(true);
   });
 });
