@@ -65,6 +65,24 @@ export const RECITERS: Reciter[] = [
     en: "Maher Al-Muaiqly",
     sources: [islamicNetwork("ar.mahermuaiqly", 128)],
   },
+  {
+    id: "albanna",
+    ar: "محمود علي البنا",
+    en: "Mahmoud Ali Al-Banna",
+    // everyayah.com lists this set only at 32 kbps (lower quality than the others).
+    sources: [everyAyah("mahmoud_ali_al_banna_32kbps")],
+  },
+  {
+    id: "ajmi",
+    ar: "أحمد بن علي العجمي",
+    en: "Ahmed ibn Ali Al-Ajmi",
+    // Two everyayah.com sets (128 kbps, then the older 64 kbps one), then islamic.network.
+    sources: [
+      everyAyah("Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net"),
+      everyAyah("Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com"),
+      islamicNetwork("ar.ahmedajamy", 128),
+    ],
+  },
 ];
 
 export const DEFAULT_RECITER_ID = RECITERS[0].id;
