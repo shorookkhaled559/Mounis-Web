@@ -10,7 +10,8 @@ import { availableBooks, availableOf, categories } from "@/lib/library/catalog";
 import { normalizeQuery } from "@/lib/library/normalize";
 import type { CategoryId } from "@/lib/library/types";
 import { toArabicIndic } from "@/lib/quran";
-import { BookCard } from "./book-card";
+import { BookShelf } from "./book-shelf";
+import { FeaturedBooks } from "./featured-books";
 
 type Filter = "all" | CategoryId;
 
@@ -88,6 +89,7 @@ export function LibraryHub({ locale }: { locale: string }) {
         <p className="py-16 text-center text-ink-muted">{t("noBooks")}</p>
       ) : grouped ? (
         <div className="mt-8 space-y-12">
+          <FeaturedBooks locale={locale} />
           {filled.map((c) => {
             const list = results.filter((b) => b.category === c.id);
             return (
@@ -103,13 +105,7 @@ export function LibraryHub({ locale }: { locale: string }) {
                   </div>
                   <span className="text-sm text-ink-muted">{t("booksCount", { count: num(list.length) })}</span>
                 </div>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {list.map((b) => (
-                    <li key={b.id} className="min-w-0">
-                      <BookCard book={b} locale={locale} />
-                    </li>
-                  ))}
-                </ul>
+                <BookShelf books={list} locale={locale} label={isEn ? c.en : c.ar} />
               </section>
             );
           })}
@@ -134,13 +130,9 @@ export function LibraryHub({ locale }: { locale: string }) {
           )}
         </div>
       ) : (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-          {results.map((b) => (
-            <li key={b.id} className="min-w-0">
-              <BookCard book={b} locale={locale} />
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8" aria-live="polite">
+          <BookShelf books={results} locale={locale} label={t("allCategories")} />
+        </div>
       )}
 
       <p className="mx-auto mt-12 max-w-3xl text-center text-xs leading-relaxed text-ink-muted">{t("legal")}</p>

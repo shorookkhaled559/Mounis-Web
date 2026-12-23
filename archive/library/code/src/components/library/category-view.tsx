@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { availableOf, categories, getCategory, plannedOf } from "@/lib/library/catalog";
 import { toArabicIndic } from "@/lib/quran";
-import { BookCard } from "./book-card";
+import { BookShelf } from "./book-shelf";
 
 /** Server-rendered page body for one library section (/library/<category>). */
 export async function CategoryView({ locale, categoryId }: { locale: string; categoryId: string }) {
@@ -42,13 +42,7 @@ export async function CategoryView({ locale, categoryId }: { locale: string; cat
       </section>
       <Container className="py-8">
         {list.length > 0 ? (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((b) => (
-              <li key={b.id} className="min-w-0">
-                <BookCard book={b} locale={locale} />
-              </li>
-            ))}
-          </ul>
+          <BookShelf books={list} locale={locale} label={isEn ? category.en : category.ar} />
         ) : (
           <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-border bg-surface p-8 text-center">
             <span className="inline-flex rounded-full bg-primary-subtle px-3 py-1 text-sm font-medium text-primary">{t("comingSoon")}</span>
