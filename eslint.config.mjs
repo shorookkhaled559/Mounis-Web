@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Removed library section, kept for later reuse; not part of the app.
+    "archive/**",
   ]),
 ]);
 

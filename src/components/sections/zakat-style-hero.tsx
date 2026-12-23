@@ -7,6 +7,7 @@ interface ZakatStyleHeroProps {
   breadcrumb: string;
   locale: string;
   imageSrc?: string;
+  imagePosition?: "center" | "top" | "bottom";
 }
 
 export function ZakatStyleHero({
@@ -15,6 +16,7 @@ export function ZakatStyleHero({
   breadcrumb,
   locale,
   imageSrc = "/zakah/background.png",
+  imagePosition = "center",
 }: ZakatStyleHeroProps) {
   const isArabic = locale === "ar";
 
@@ -27,7 +29,13 @@ export function ZakatStyleHero({
           alt=""
           fill
           priority
-          className="object-cover object-center"
+          className={`object-cover ${
+            imagePosition === "top"
+              ? "object-top"
+              : imagePosition === "bottom"
+              ? "object-bottom"
+              : "object-center"
+          }`}
         />
       </div>
 

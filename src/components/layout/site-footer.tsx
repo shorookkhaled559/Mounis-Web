@@ -13,7 +13,7 @@ export function SiteFooter() {
   const locale = useLocale();
 
   return (
-    <footer className="border-t border-border bg-gradient-to-b from-surface to-surface-raised">
+    <footer className="border-t border-border bg-gradient-to-b from-surface to-surface-raised print:hidden">
       {/* Ad Section */}
       <Container className="py-6">
         <AdSlot width={728} height={90} />
